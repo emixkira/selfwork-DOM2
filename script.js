@@ -1,55 +1,44 @@
-let titleInput = document.getElementById("titleInput");
-
-let paragraphInput = document.getElementById("paragraphInput");
-
-let createBtn = document.getElementById("createBtn");
-
-let articlesContainer = document.getElementById("articlesContainer");
+let input = document.querySelector('input')
+let text = document.querySelector('textarea')
+let btn = document.querySelector('button')
+let container = document.querySelector('.container')
 
 
-console.log(titleInput);
+btn.addEventListener('click', () => {
 
-console.log(paragraphInput);
-
-console.log(createBtn);
-
-console.log(articlesContainer);
+    let date = new Date()
+    let formatDate = date.toLocaleDateString()
 
 
-createBtn.addEventListener("click", function () {
+    if(input.value == '' || text.value == ''){
 
-    let titolo = titleInput.value;
+        alert('Devi compilare tutti i campi')
 
-    let paragrafo = paragraphInput.value;
+    }else{
 
+        let div = document.createElement('div')
 
-    console.log(titolo);
+        div.style.backgroundColor = '#d3d3d3'
+        div.style.padding = '20px'
+        div.style.marginTop = '20px'
+        div.style.border = '2px solid black'
 
-    console.log(paragrafo);
+        div.innerHTML = `
+        
+        <h2>${input.value}</h2>
 
+        <p>${text.value}</p>
 
-    let articolo = document.createElement("article");
+        <i>${formatDate}</i>
+        
+        `
 
-    let titoloArticolo = document.createElement("h2");
+        container.appendChild(div)
 
-    let paragrafoArticolo = document.createElement("p");
+        input.value = ''
 
+        text.value = ''
 
-    titoloArticolo.textContent = titolo;
+    }
 
-    paragrafoArticolo.textContent = paragrafo;
-
-
-    articolo.appendChild(titoloArticolo);
-
-    articolo.appendChild(paragrafoArticolo);
-
-
-    articlesContainer.appendChild(articolo);
-
-
-    titleInput.value = "";
-
-    paragraphInput.value = "";
-
-});
+})
